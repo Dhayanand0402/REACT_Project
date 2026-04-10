@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.6s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased text-[#228B22] bg-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white border border-[#228B22] shadow-lg shadow-[#228B22]/20 rounded-2xl;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-[#228B22]/50 rounded-xl focus:ring-2 focus:ring-[#228B22] focus:border-[#228B22] transition-all duration-300 ease-in-out outline-none text-[#228B22] placeholder-[#228B22]/60;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-[#228B22] text-white rounded-xl font-bold shadow-lg shadow-[#228B22]/40 hover:shadow-xl hover:shadow-[#228B22]/60 hover:bg-[#1e7a1e] hover:-translate-y-0.5 transition-all duration-300 ease-in-out active:translate-y-0;
+  }
+}
